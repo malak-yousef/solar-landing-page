@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سولار غزة | حلول الطاقة المتكاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFD600; /* أصفر مشرق */
+            --secondary: #FF6D00; /* برتقالي حيوي */
+            --dark: #1A237E; /* أزرق داكن طاقي */
+            --light: #FFFFFF;
+            --gray: #F8F9FA;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- التحسين الجذري للتجاوب (Navigation) --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links { display: none; } /* إخفاء الروابط في الموبايل لتبسيط التصميم */
+        }
+
+        /* --- Hero Section (Responsive Fix) --- */
+        .hero {
+            min-height: 80vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 5%;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem); /* حجم خط مرن */
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: rgba(26, 35, 126, 0.8);
+            margin-bottom: 30px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-dark {
+            background: var(--dark);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-dark:hover {
+            transform: scale(1.05);
+            background: #000;
+        }
+
+        /* --- Grid System (Responsive) --- */
+        .section-padding { padding: 80px 5%; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* شاشات صغيرة جداً */
+        @media (max-width: 350px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 5px solid transparent;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-bottom-color: var(--secondary);
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Stats Animated --- */
+        .stats-bar {
+            background: var(--dark);
+            color: white;
+            padding: 50px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-box h2 { font-size: 2.5rem; color: var(--primary); }
+
+        /* --- Footer --- */
+        footer {
+            background: #f1f1f1;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+
+        .socials {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .socials a {
+            color: var(--dark);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .socials a:hover { color: var(--secondary); }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">سولار <span>غزة</span></a>
+        <ul class="nav-links">
+            <li><a href="#" style="text-decoration:none; color: var(--dark);">الرئيسية</a></li>
+            <li><a href="#services" style="text-decoration:none; color: var(--dark);">خدماتنا</a></li>
+            <li><a href="#contact" style="text-decoration:none; color: var(--dark);">اتصل بنا</a></li>
+        </ul>
+        <a href="tel:123" class="btn btn-dark" style="padding: 8px 20px;">اتصل الآن</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>طاقة شمسية ووقود.. <br>بجودة عالمية في غزة</h1>
+            <p>حلولنا الذكية تضمن لك كهرباء لا تنقطع ووقوداً نقياً يصلك أينما كنت. نحن شريكك في البناء والاستدامة.</p>
+            <div class="cta-group">
+                <a href="#services" class="btn btn-dark">اكتشف خدماتنا</a>
+                <a href="https://wa.me/123" class="btn" style="background: white; color: var(--dark);">طلب سريع عبر واتساب</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-box">
+            <h2 class="counter" data-target="2500">0</h2>
+            <p>شحنة وقود</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="counter" data-target="1200">0</h2>
+            <p>نظام شمسي</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="counter" data-target="98">0</h2>
+            <p>% رضا العملاء</p>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <h2 style="text-align: center; font-size: 2.2rem;">خدماتنا المتميزة</h2>
+        <div class="grid-container">
+            <div class="feature-card">
+                <i class="fas fa-gas-pump"></i>
+                <h3>توصيل السولار</h3>
+                <p>توصيل آمن وسريع للمنازل والمخابز والمستشفيات بأفضل المعايير.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-solar-panel"></i>
+                <h3>تركيب الألواح</h3>
+                <p>أنظمة طاقة شمسية ذكية توفر عليك التكاليف وتدوم طويلاً.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-oil-can"></i>
+                <h3>بنزين نقي</h3>
+                <p>وقود ممتاز خالٍ من الشوائب لضمان كفاءة محركات سيارتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>جميع الحقوق محفوظة &copy; 2026 سولار غزة</p>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // أنيميشن العدادات
+        const counters = document.querySelectorAll('.counter');
+        const runCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(updateCounter, 20);
+                } else {
+                    counter.innerText = target + (target === 98 ? '%' : '+');
+                }
+                function updateCounter() {
+                    const currentCount = +counter.innerText.replace('%','').replace('+','');
+                    if (currentCount < target) {
+                        counter.innerText = Math.ceil(currentCount + increment);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.innerText = target + (target === 98 ? '%' : '+');
+                    }
+                }
+            });
+        };
+
+        // تشغيل العداد عند الوصول إليه
+        const observer = new IntersectionObserver(entries => {
+            if(entries[0].isIntersecting) runCounters();
+        });
+        observer.observe(document.querySelector('.stats-bar'));
+    </script>
+</body>
+</html>
